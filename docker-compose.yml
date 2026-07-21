@@ -1,0 +1,43 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      APP_NAME: "Gestion Hotel"
+      APP_ENV: local
+      APP_KEY: base64:QEaupsOC4fjy7CxFjTM9Nxv1nMxSVbhZE5nI23v80GM=
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8080
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: gestion_hotel
+      DB_USERNAME: gestion_hotel
+      DB_PASSWORD: gestion_hotel
+      SESSION_DRIVER: file
+      CACHE_DRIVER: file
+    volumes:
+      - storage_uploads:/var/www/html/storage/app/public
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: gestion_hotel
+      MYSQL_USER: gestion_hotel
+      MYSQL_PASSWORD: gestion_hotel
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db_data:
+  storage_uploads:
