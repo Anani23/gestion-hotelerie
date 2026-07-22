@@ -9,6 +9,16 @@
   --teal-600: #0F6E56;
   --teal-800: #085041;
   --teal-900: #04342C;
+  --gold-50: #FBF1DD;
+  --gold-100: #F0D799;
+  --gold-600: #C6932B;
+  --gold-800: #6E4F13;
+  --gold-900: #43300C;
+  --ocean-50: #E3EEF6;
+  --ocean-100: #AFCEE3;
+  --ocean-600: #1C6491;
+  --ocean-800: #123F5C;
+  --ocean-900: #0B2739;
   --bg-page: #FAF7F4;
   --bg-card: #FFFFFF;
   --border: #E8DFD8;
@@ -100,6 +110,17 @@ a { color: var(--coral-600); text-decoration: none; }
 .stat-neutral { background: #F1EFE8; }
 .stat-neutral .label { color: #5F5E5A; }
 .stat-neutral .value { color: #2C2C2A; }
+.stat-gold { background: var(--gold-50); }
+.stat-gold .label { color: var(--gold-800); }
+.stat-gold .value { color: var(--gold-900); }
+.stat-ocean { background: var(--ocean-50); }
+.stat-ocean .label { color: var(--ocean-800); }
+.stat-ocean .value { color: var(--ocean-900); }
+
+.btn-gold { background: var(--gold-600); border-color: var(--gold-600); color: #fff; }
+.btn-gold:hover { background: var(--gold-800); }
+.btn-ocean { background: var(--ocean-600); border-color: var(--ocean-600); color: #fff; }
+.btn-ocean:hover { background: var(--ocean-800); }
 
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th { text-align: left; color: var(--text-secondary); font-weight: 500; font-size: 12px; padding: 8px 10px; border-bottom: 1px solid var(--border); }

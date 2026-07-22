@@ -16,7 +16,7 @@
             <div class="label">Arrivées aujourd'hui</div>
             <div class="value">{{ $arriveesAujourdhui->count() }}</div>
         </div>
-        <div class="stat-card stat-coral">
+        <div class="stat-card stat-gold">
             <div class="label">Revenu du jour</div>
             <div class="value">{{ number_format($revenuJour, 0, ',', ' ') }} F</div>
         </div>
