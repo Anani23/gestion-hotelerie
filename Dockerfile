@@ -5,6 +5,7 @@ RUN apt-get update && apt-get install -y \
         libpng-dev libonig-dev libxml2-dev \
     && docker-php-ext-install pdo pdo_mysql mbstring exif pcntl bcmath gd zip \
     && a2enmod rewrite \
+    && a2dismod mpm_event mpm_worker 2>/dev/null; a2enmod mpm_prefork \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
