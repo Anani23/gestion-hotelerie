@@ -173,6 +173,28 @@
         </div>
     </section>
 
+    <section class="section" id="tarifs">
+        <div class="section-header">
+            <span class="kicker">Tarifs</span>
+            <h2>Un séjour longue durée, à prix clair</h2>
+            <p>Idéal pour les missions professionnelles, la diaspora en visite prolongée ou les résidences temporaires.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="price-card">
+                <span class="tag">Mensuel</span>
+                <p class="price-amount">1 999 F <span>/ mois</span></p>
+                <p class="price-desc">Sans engagement, résiliable à tout moment.</p>
+                <a href="{{ route('register') }}" class="btn">Choisir le mensuel</a>
+            </div>
+            <div class="price-card featured">
+                <span class="tag tag-gold">2 mois offerts</span>
+                <p class="price-amount">19 990 F <span>/ an</span></p>
+                <p class="price-desc">Le meilleur tarif pour un long séjour, payé en une fois.</p>
+                <a href="{{ route('register') }}" class="btn btn-gold">Choisir l'annuel</a>
+            </div>
+        </div>
+    </section>
+
     <section class="testimonials-band">
         <div class="section-header">
             <span class="kicker">Ils sont venus de loin</span>
@@ -212,7 +234,13 @@
     </section>
 
     <footer class="home-footer">
-        © {{ date('Y') }} Hôtel Golfe Lomé — Lomé, Togo
+        <div class="footer-social">
+            <a href="#" title="TikTok (lien à venir)">TikTok</a>
+            <a href="#" title="WhatsApp (lien à venir)">WhatsApp</a>
+            <a href="#" title="Instagram (lien à venir)">Instagram</a>
+            <a href="#" title="Facebook (lien à venir)">Facebook</a>
+        </div>
+        <p>© {{ date('Y') }} Hôtel Golfe Lomé — Lomé, Togo</p>
     </footer>
 
 </body>
