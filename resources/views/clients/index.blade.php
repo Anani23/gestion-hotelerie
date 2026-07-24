@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Clients')
+@section('subtitle', 'Retrouvez et gérez la liste de vos clients : coordonnées et pièce d\'identité.')
 
 @section('content')
     <div style="display:flex; justify-content: space-between; margin-bottom: 16px;">

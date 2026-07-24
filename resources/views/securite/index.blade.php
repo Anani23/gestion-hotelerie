@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Registre des visiteurs')
+@section('subtitle', "Enregistrez les entrées et sorties des visiteurs, sous la responsabilité d'un gardien.")
 
 @section('content')
     <div style="margin-bottom: 16px;">

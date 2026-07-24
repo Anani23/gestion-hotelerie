@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Facturation')
+@section('subtitle', 'Consultez les factures liées aux réservations et enregistrez les paiements reçus.')
 
 @section('content')
     <div class="card">

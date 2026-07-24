@@ -1,8 +1,11 @@
 @extends('layouts.app')
 
 @section('title', 'Tableau de bord')
+@section('subtitle', "Vue d'ensemble de l'activité de l'hôtel : occupation, arrivées du jour et revenus.")
 
 @section('content')
+    @include('partials.image-strip')
+
     <div class="stat-grid">
         <div class="stat-card stat-coral">
             <div class="label">Taux d'occupation</div>

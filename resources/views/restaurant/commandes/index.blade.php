@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Commandes restaurant')
+@section('subtitle', "Gérez les commandes en salle ou à emporter, du premier article jusqu'au paiement.")
 
 @section('content')
     <div style="margin-bottom: 16px;">
@@ -18,7 +19,15 @@
                 <tbody>
                     @foreach ($commandes as $commande)
                         <tr>
-                            <td>{{ $commande->table?->numero ? 'N° ' . $commande->table->numero : 'À emporter' }}</td>
+                            <td>
+                                @if ($commande->table?->numero)
+                                    N° {{ $commande->table->numero }}
+                                @elseif ($commande->type === 'livraison')
+                                    Livraison
+                                @else
+                                    À emporter
+                                @endif
+                            </td>
                             <td>{{ $commande->employe?->nom_complet ?? '—' }}</td>
                             <td>{{ $commande->client?->nom_complet ?? '—' }}</td>
                             <td>{{ number_format($commande->total, 0, ',', ' ') }} F</td>

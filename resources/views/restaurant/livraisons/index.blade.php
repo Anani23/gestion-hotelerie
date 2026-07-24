@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Livraisons')
+@section('subtitle', 'Suivez les commandes en livraison : adresse, livreur assigné et statut jusqu\'à la remise au client.')
 
 @section('content')
     <div style="margin-bottom: 16px;">

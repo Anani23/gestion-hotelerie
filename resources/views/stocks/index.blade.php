@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Stocks')
+@section('subtitle', 'Suivez les quantités en stock et soyez alerté avant une rupture.')
 
 @section('content')
     <div style="margin-bottom: 16px;">

@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Tables du restaurant')
+@section('subtitle', 'Gérez la capacité et la disponibilité des tables du restaurant.')
 
 @section('content')
     <div style="margin-bottom: 16px;">

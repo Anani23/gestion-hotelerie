@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Personnel')
+@section('subtitle', "Gérez le personnel de l'hôtel par poste : réception, service, cuisine, sécurité, livraison...")
 
 @php
 $postes = ['receptionniste' => 'Réceptionniste', 'serveur' => 'Serveur', 'cuisinier' => 'Cuisinier', 'gardien' => 'Gardien', 'femme_de_chambre' => 'Femme de chambre', 'gerant' => 'Gérant', 'livreur' => 'Livreur', 'autre' => 'Autre'];

@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Chambres')
+@section('subtitle', "Gérez les chambres de l'hôtel : numéro, type, tarif par nuit et statut (libre, occupée, maintenance).")
 
 @section('content')
     <div style="margin-bottom: 16px;">

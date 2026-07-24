@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Menu du restaurant')
+@section('subtitle', 'Composez le menu : catégorie, prix et disponibilité de chaque plat.')
 
 @section('content')
     <div style="margin-bottom: 16px;">

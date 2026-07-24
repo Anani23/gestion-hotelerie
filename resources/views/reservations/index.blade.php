@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Réservations')
+@section('subtitle', 'Suivez les réservations du check-in au check-out et gérez leur facturation associée.')
 
 @section('content')
     <div style="margin-bottom: 16px;">

@@ -48,7 +48,12 @@
         </header>
         <main class="main">
             <div class="topbar">
-                <h1>@yield('title', 'Tableau de bord')</h1>
+                <div>
+                    <h1>@yield('title', 'Tableau de bord')</h1>
+                    @hasSection('subtitle')
+                        <p class="page-subtitle">@yield('subtitle')</p>
+                    @endif
+                </div>
             </div>
 
             @if (session('success'))
