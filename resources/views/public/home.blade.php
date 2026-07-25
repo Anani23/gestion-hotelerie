@@ -235,7 +235,7 @@
 
     <footer class="home-footer">
         <div class="footer-social">
-            <a href="#" title="TikTok (lien à venir)">TikTok</a>
+            <a href="https://www.tiktok.com/@brgcode23" target="_blank" rel="noopener">TikTok</a>
             <a href="#" title="WhatsApp (lien à venir)">WhatsApp</a>
             <a href="#" title="Instagram (lien à venir)">Instagram</a>
             <a href="#" title="Facebook (lien à venir)">Facebook</a>
