@@ -176,21 +176,27 @@
     <section class="section" id="tarifs">
         <div class="section-header">
             <span class="kicker">Tarifs</span>
-            <h2>Un séjour longue durée, à prix clair</h2>
-            <p>Idéal pour les missions professionnelles, la diaspora en visite prolongée ou les résidences temporaires.</p>
+            <h2>Des chambres pour chaque budget</h2>
+            <p>Tarifs par nuit, petit-déjeuner togolais inclus. Aucun frais caché.</p>
         </div>
         <div class="pricing-grid">
             <div class="price-card">
-                <span class="tag">Mensuel</span>
-                <p class="price-amount">1 999 F <span>/ mois</span></p>
-                <p class="price-desc">Sans engagement, résiliable à tout moment.</p>
-                <a href="{{ route('register') }}" class="btn">Choisir le mensuel</a>
+                <span class="tag">Standard</span>
+                <p class="price-amount">25 000 F <span>/ nuit</span></p>
+                <p class="price-desc">Chambre climatisée, lit double, salle de bain privée.</p>
+                <a href="{{ route('register') }}" class="btn">Réserver</a>
             </div>
             <div class="price-card featured">
-                <span class="tag tag-gold">2 mois offerts</span>
-                <p class="price-amount">19 990 F <span>/ an</span></p>
-                <p class="price-desc">Le meilleur tarif pour un long séjour, payé en une fois.</p>
-                <a href="{{ route('register') }}" class="btn btn-gold">Choisir l'annuel</a>
+                <span class="tag tag-gold">Le plus demandé</span>
+                <p class="price-amount">45 000 F <span>/ nuit</span></p>
+                <p class="price-desc">Chambre Deluxe avec balcon, vue mer ou jardin.</p>
+                <a href="{{ route('register') }}" class="btn btn-gold">Réserver</a>
+            </div>
+            <div class="price-card">
+                <span class="tag">Suite</span>
+                <p class="price-amount">Dès 85 000 F <span>/ nuit</span></p>
+                <p class="price-desc">Salon séparé, vue sur le golfe, jacuzzi pour la suite présidentielle.</p>
+                <a href="{{ route('register') }}" class="btn">Réserver</a>
             </div>
         </div>
     </section>
