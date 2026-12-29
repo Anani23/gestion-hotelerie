@@ -20,8 +20,7 @@
                 @auth
                     <a href="{{ route('dashboard') }}" class="btn-cta">Mon espace</a>
                 @else
-                    <a href="{{ route('login') }}">Se connecter</a>
-                    <a href="{{ route('register') }}" class="btn-cta">S'inscrire</a>
+                    <a href="{{ route('login') }}" class="btn-cta">Espace personnel</a>
                 @endauth
             </div>
         </nav>
@@ -34,7 +33,7 @@
                 entier avec l'hospitalité qui fait la réputation du Togo.
             </p>
             <div class="hero-actions">
-                <a href="{{ route('register') }}" class="btn btn-gold">Réserver mon séjour</a>
+                <a href="#contact" class="btn btn-gold">Réserver mon séjour</a>
                 <a href="#decouverte" class="btn" style="background:rgba(255,255,255,0.15); border-color:rgba(255,255,255,0.4); color:#fff;">Découvrir le Togo</a>
             </div>
         </div>
@@ -184,19 +183,19 @@
                 <span class="tag">Standard</span>
                 <p class="price-amount">25 000 F <span>/ nuit</span></p>
                 <p class="price-desc">Chambre climatisée, lit double, salle de bain privée.</p>
-                <a href="{{ route('register') }}" class="btn">Réserver</a>
+                <a href="#contact" class="btn">Réserver</a>
             </div>
             <div class="price-card featured">
                 <span class="tag tag-gold">Le plus demandé</span>
                 <p class="price-amount">45 000 F <span>/ nuit</span></p>
                 <p class="price-desc">Chambre Deluxe avec balcon, vue mer ou jardin.</p>
-                <a href="{{ route('register') }}" class="btn btn-gold">Réserver</a>
+                <a href="#contact" class="btn btn-gold">Réserver</a>
             </div>
             <div class="price-card">
                 <span class="tag">Suite</span>
                 <p class="price-amount">Dès 85 000 F <span>/ nuit</span></p>
                 <p class="price-desc">Salon séparé, vue sur le golfe, jacuzzi pour la suite présidentielle.</p>
-                <a href="{{ route('register') }}" class="btn">Réserver</a>
+                <a href="#contact" class="btn">Réserver</a>
             </div>
         </div>
     </section>
@@ -232,11 +231,10 @@
         </div>
     </section>
 
-    <section class="home-cta">
+    <section class="home-cta" id="contact">
         <h2>Prêt à découvrir le Togo ?</h2>
-        <p>Créez votre compte pour réserver une chambre ou contactez notre équipe pour organiser votre séjour.</p>
-        <a href="{{ route('register') }}" class="btn btn-gold">Créer mon compte</a>
-        <a href="{{ route('login') }}" class="btn">Se connecter</a>
+        <p>Contactez notre équipe pour réserver une chambre et organiser votre séjour.</p>
+        <a href="{{ route('login') }}" class="btn">Espace personnel</a>
     </section>
 
     <footer class="home-footer">

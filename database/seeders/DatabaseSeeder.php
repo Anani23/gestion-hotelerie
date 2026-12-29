@@ -19,6 +19,14 @@ class DatabaseSeeder extends Seeder
 {
     public function run()
     {
+        // Données de démonstration : jamais en production, où elles créeraient
+        // des comptes avec un mot de passe connu de tous.
+        if (app()->environment('production')) {
+            $this->command?->warn("Seeder de démonstration ignoré en production. Créez l'administrateur avec : php artisan hotel:creer-admin");
+
+            return;
+        }
+
         $comptes = [
             ['email' => 'admin@hotel-lome.tg', 'name' => 'Admin Hôtel', 'role' => 'admin'],
             ['email' => 'gerant@hotel-lome.tg', 'name' => 'Gérant Hôtel', 'role' => 'gerant'],

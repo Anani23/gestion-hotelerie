@@ -14,14 +14,15 @@ use App\Http\Controllers\ProduitStockController;
 use App\Http\Controllers\RegistreVisiteurController;
 use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\TableRestaurantController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
-Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('register.attempt');
+// Pas d'inscription publique : seuls les administrateurs créent les comptes
+// du personnel (voir la section « Comptes » plus bas).
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->group(function () {
@@ -70,5 +71,12 @@ Route::middleware('auth')->group(function () {
         Route::put('stocks/{stock}', [ProduitStockController::class, 'update'])->name('stocks.update');
         Route::delete('stocks/{stock}', [ProduitStockController::class, 'destroy'])->name('stocks.destroy');
         Route::post('stocks/{stock}/mouvements', [ProduitStockController::class, 'ajouterMouvement'])->name('stocks.mouvements.store');
+    });
+
+    // Comptes du personnel : administrateur uniquement
+    Route::middleware('role:admin')->group(function () {
+        Route::resource('comptes', UserController::class)
+            ->except(['show'])
+            ->parameters(['comptes' => 'compte']);
     });
 });

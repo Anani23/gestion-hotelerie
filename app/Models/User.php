@@ -13,6 +13,21 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable;
 
     /**
+     * Rôles possibles pour un compte du personnel.
+     */
+    public const ROLES = [
+        'admin' => 'Administrateur',
+        'gerant' => 'Gérant',
+        'receptionniste' => 'Réceptionniste',
+        'serveur' => 'Serveur',
+    ];
+
+    public function hasRole(string ...$roles): bool
+    {
+        return in_array($this->role, $roles, true);
+    }
+
+    /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>

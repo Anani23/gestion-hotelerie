@@ -5,12 +5,20 @@ namespace App\Http\Controllers;
 use App\Models\Chambre;
 use App\Models\Facture;
 use App\Models\Reservation;
+use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        // Les informations clients et les revenus ne sont visibles que par la réception et la direction.
+        $voitReception = $request->user()->hasRole('admin', 'gerant', 'receptionniste');
+
+        if (! $voitReception) {
+            return view('dashboard', ['voitReception' => false]);
+        }
+
         $totalChambres = Chambre::count();
         $chambresOccupees = Chambre::where('statut', 'occupee')->count();
         $chambresLibres = Chambre::where('statut', 'libre')->count();
@@ -32,6 +40,7 @@ class DashboardController extends Controller
             ->get();
 
         return view('dashboard', compact(
+            'voitReception',
             'totalChambres',
             'chambresOccupees',
             'chambresLibres',
