@@ -84,10 +84,19 @@ connexion). `docker compose down -v` pour tout arrêter et nettoyer.
 
 ## 3. Vérification
 
-Connectez-vous avec un des comptes créés par le seeder si vous l'avez
-exécuté (`php artisan db:seed` — à lancer une fois via l'onglet **Shell** de
-Railway si vous voulez les données de démonstration), ou créez un compte via
-`/register`.
+Il n'y a pas d'inscription publique. Créez le premier administrateur depuis
+l'onglet **Shell** de Railway :
+
+```bash
+php artisan hotel:creer-admin
+```
+
+La commande demande l'e-mail, le nom et le mot de passe (rien n'est écrit dans
+le code). Connectez-vous ensuite avec ce compte : le menu **Comptes** permet à
+l'administrateur de créer les comptes gérant, réceptionniste et serveur.
+
+Le seeder de démonstration (`php artisan db:seed`) ne fait rien en
+production, car ses comptes ont tous le mot de passe `password`.
 
 ## 4. Limitations connues à garder en tête
 
@@ -98,10 +107,9 @@ Railway si vous voulez les données de démonstration), ou créez un compte via
 - **Photos uploadées** : nécessitent le volume Railway monté à l'étape 2.7.
   Sans lui, les images de chambres/plats disparaissent à chaque
   redéploiement.
-- **Comptes admin/gérant** : le formulaire public `/register` ne permet de
-  créer que des comptes réceptionniste/serveur (choix de sécurité). Pour un
-  compte admin ou gérant, passez par l'onglet **Shell** de Railway et lancez
-  `php artisan tinker` pour en créer un, ou exécutez le seeder.
+- **Comptes** : seul un administrateur connecté crée les comptes (menu
+  **Comptes**). Le premier administrateur se crée avec
+  `php artisan hotel:creer-admin`.
 - **Redéploiements automatiques** : Railway redéploie automatiquement à
   chaque `git push` sur `master` une fois connecté — pas besoin de repasser
   par ce guide pour les mises à jour suivantes.

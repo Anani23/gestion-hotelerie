@@ -6,6 +6,11 @@
 @section('content')
     @include('partials.image-strip')
 
+    @if (! $voitReception)
+        <div class="card">
+            <p>Bienvenue {{ auth()->user()->name }}. Utilisez le menu ci-dessus pour accéder à votre espace.</p>
+        </div>
+    @else
     <div class="stat-grid">
         <div class="stat-card stat-coral">
             <div class="label">Taux d'occupation</div>
@@ -71,4 +76,5 @@
             </table>
         @endif
     </div>
+    @endif
 @endsection

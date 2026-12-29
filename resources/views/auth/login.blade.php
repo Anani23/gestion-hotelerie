@@ -35,12 +35,14 @@
                 <button type="submit" class="btn btn-primary" style="width: 100%;">Se connecter</button>
             </form>
             <p style="font-size: 12px; color: var(--text-secondary); margin-top: 16px;">
-                Pas de compte ? <a href="{{ route('register') }}">S'inscrire</a>.
+                Pas de compte ? Demandez à l'administrateur de l'hôtel de vous en créer un.
             </p>
-            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 8px;">
-                Comptes de démonstration (mot de passe : password) :<br>
-                admin@hotel-lome.tg · gerant@hotel-lome.tg · reception@hotel-lome.tg · serveur@hotel-lome.tg
-            </p>
+            @if (app()->environment('local'))
+                <p style="font-size: 12px; color: var(--text-secondary); margin-top: 8px;">
+                    Comptes de démonstration (en local uniquement, mot de passe : password) :<br>
+                    admin@hotel-lome.tg · gerant@hotel-lome.tg · reception@hotel-lome.tg · serveur@hotel-lome.tg
+                </p>
+            @endif
         </div>
     </div>
 </body>

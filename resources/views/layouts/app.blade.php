@@ -18,6 +18,7 @@
                 $peutReception = in_array($role, ['admin', 'gerant', 'receptionniste']);
                 $peutRestaurant = in_array($role, ['admin', 'gerant', 'serveur']);
                 $peutGestion = in_array($role, ['admin', 'gerant']);
+                $estAdmin = $role === 'admin';
             @endphp
             <nav class="topnav-links">
                 <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">Tableau de bord</a>
@@ -39,6 +40,9 @@
                 @endif
                 @if ($peutReception)
                     <a href="{{ route('securite.index') }}" class="nav-link {{ request()->routeIs('securite.*') ? 'active' : '' }}">Sécurité</a>
+                @endif
+                @if ($estAdmin)
+                    <a href="{{ route('comptes.index') }}" class="nav-link {{ request()->routeIs('comptes.*') ? 'active' : '' }}">Comptes</a>
                 @endif
             </nav>
             <form method="POST" action="{{ route('logout') }}" class="topnav-logout">
