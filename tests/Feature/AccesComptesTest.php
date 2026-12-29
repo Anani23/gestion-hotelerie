@@ -42,6 +42,7 @@ class AccesComptesTest extends TestCase
         $this->actingAs($serveur)->get('/factures')->assertForbidden();
         $this->actingAs($serveur)->get('/clients')->assertForbidden();
         $this->actingAs($serveur)->get('/comptes')->assertForbidden();
+        $this->actingAs($serveur)->get('/dashboard')->assertOk()->assertDontSee('Revenu du jour');
     }
 
     public function test_un_receptionniste_ne_peut_pas_creer_de_compte()
@@ -64,6 +65,9 @@ class AccesComptesTest extends TestCase
         $admin = User::factory()->create(['role' => 'admin']);
 
         $this->actingAs($admin)->get('/comptes')->assertOk();
+        $this->actingAs($admin)->get('/comptes/create')->assertOk();
+        $this->actingAs($admin)->get("/comptes/{$admin->id}/edit")->assertOk();
+        $this->actingAs($admin)->get('/dashboard')->assertOk();
 
         $this->actingAs($admin)->post('/comptes', [
             'name' => 'Nouvelle réception',

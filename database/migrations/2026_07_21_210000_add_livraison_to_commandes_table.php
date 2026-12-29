@@ -17,9 +17,12 @@ return new class extends Migration
             $table->unsignedInteger('frais_livraison')->default(0)->after('livreur_id');
         });
 
-        DB::statement("ALTER TABLE commandes MODIFY statut ENUM('en_cours', 'en_livraison', 'servie', 'payee', 'annulee') NOT NULL DEFAULT 'en_cours'");
+        // MODIFY n'existe qu'en MySQL : on l'ignore sur SQLite (tests automatiques).
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement("ALTER TABLE commandes MODIFY statut ENUM('en_cours', 'en_livraison', 'servie', 'payee', 'annulee') NOT NULL DEFAULT 'en_cours'");
 
-        DB::statement("ALTER TABLE employes MODIFY poste ENUM('receptionniste', 'serveur', 'cuisinier', 'gardien', 'femme_de_chambre', 'gerant', 'livreur', 'autre') NOT NULL DEFAULT 'autre'");
+            DB::statement("ALTER TABLE employes MODIFY poste ENUM('receptionniste', 'serveur', 'cuisinier', 'gardien', 'femme_de_chambre', 'gerant', 'livreur', 'autre') NOT NULL DEFAULT 'autre'");
+        }
     }
 
     public function down()
@@ -29,7 +32,9 @@ return new class extends Migration
             $table->dropColumn(['type', 'adresse_livraison', 'telephone_livraison', 'frais_livraison']);
         });
 
-        DB::statement("ALTER TABLE commandes MODIFY statut ENUM('en_cours', 'servie', 'payee', 'annulee') NOT NULL DEFAULT 'en_cours'");
-        DB::statement("ALTER TABLE employes MODIFY poste ENUM('receptionniste', 'serveur', 'cuisinier', 'gardien', 'femme_de_chambre', 'gerant', 'autre') NOT NULL DEFAULT 'autre'");
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement("ALTER TABLE commandes MODIFY statut ENUM('en_cours', 'servie', 'payee', 'annulee') NOT NULL DEFAULT 'en_cours'");
+            DB::statement("ALTER TABLE employes MODIFY poste ENUM('receptionniste', 'serveur', 'cuisinier', 'gardien', 'femme_de_chambre', 'gerant', 'autre') NOT NULL DEFAULT 'autre'");
+        }
     }
 };
